@@ -1,5 +1,7 @@
-- name: ping the server
+---
+- name: Check connectivity to frontend server
   hosts: frontend
+  gather_facts: false
   tasks:
-  - name: ping
-    ansible.builtin.ping:
+    - name: Ping frontend host
+      ansible.builtin.ping:
