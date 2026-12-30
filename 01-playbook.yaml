@@ -1,5 +1,5 @@
-- name: ping server
+- name: ping the server
   hosts: frontend
   tasks:
   - name: ping
-    ansible.biultin.ping:
+    ansible.builtin.ping:
