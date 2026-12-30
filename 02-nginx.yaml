@@ -1,15 +1,22 @@
 ---
 - name: Install and start NGINX on frontend server
   hosts: frontend
-  become: true 
-  tasks:
-    - name: install nginx
-      ansible.builtin.package:
-      name: nginx
-      state: present 
+  become: true
 
-    - name: start nginx 
+  tasks:
+    - name: Update apt cache on Debian/Ubuntu
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      when: ansible_os_family == "Debian"
+
+    - name: Install NGINX package
+      ansible.builtin.package:
+        name: nginx
+        state: present
+
+    - name: Start NGINX and enable it on boot
       ansible.builtin.service:
-      name: nginx
-      state: started 
-      enabled: yes
+        name: nginx
+        state: started
+        enabled: true
