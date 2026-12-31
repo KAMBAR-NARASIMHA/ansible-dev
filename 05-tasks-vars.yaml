@@ -6,9 +6,9 @@
    COURSE: Devopss
    DURATION: 120hrs
   tasks:
-  vars:
-   TRAINER: Bhavani
-- name: print the information
-  ansible.builtin.debug:
-   msg: "Course Name is: {{ COURSE }}, Duration is: {{ DURATION }}, Trianer is: {{ TRAINER }}"
+  - name: print the course information 
+    vars:
+    TRAINER: Narasimha
+    ansible.builtin.debug:
+     msg: "Course Name is: {{ COURSE }}, Duration is: {{ DURATION }}, Trianer is: {{ TRAINER }}"
    
