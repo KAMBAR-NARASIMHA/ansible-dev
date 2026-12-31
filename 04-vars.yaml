@@ -1,0 +1,12 @@
+- name: Play level varibale
+  hosts: local
+  connection: local
+  vars:
+   TRAINER=Narasimha
+   COURSE=Devops
+   DURATION=120hrs
+  tasks:
+  - name: prihnt the course information 
+    ansible.builtin.debug:
+     msg: "Course Name is: {{ COURSE }}, Duration is: {{ DURATION }}, Trianer is: {{ TRAINER }}"
+   
