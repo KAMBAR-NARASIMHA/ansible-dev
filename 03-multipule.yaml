@@ -11,13 +11,16 @@
     ansible.builtin.debug:
       msg: "Hello this is Task-2 And Task-2"
 
-- name: PLAY -2
-  hosts: frontend
-  tasks:
-  - name: PLAY-2 and TASK-1
-    ansible.builtin.debug:
-      msg: "Hello this is Play-2 And Task-1"
+  - name: PLAY -2
+    hosts: frontend
+    tasks:
+      - name: PLAY-2 and TASK-1
+        ansible.builtin.debug:
+        msg: "Hello this is Play-2 And Task-1"
 
   - name: PLAY-2 And TASK-2
     ansible.builtin.debug:
       msg: "Hello this is Task-2 And Task-2"
+
+
+      
