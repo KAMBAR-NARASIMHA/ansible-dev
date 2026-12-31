@@ -2,9 +2,9 @@
   hosts: local
   connection: local
   vars:
-   TRAINER=Narasimha
-   COURSE=Devops
-   DURATION=120hrs
+   TRAINER: Narasimha
+   COURSE: Devopss
+   DURATION: 120hrs
   tasks:
   - name: prihnt the course information 
     ansible.builtin.debug:
