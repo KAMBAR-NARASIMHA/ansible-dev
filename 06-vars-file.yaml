@@ -1,4 +1,5 @@
-- name: varibales from file
+---
+- name: variables from local
   hosts: local
   connection: local
   vars_file: 
