@@ -1,0 +1,32 @@
+
+---
+students:
+  - name: Akhiles dasari
+    age: 20
+    course: DevOps
+    college: Tkr engineering College
+    city: Hyderabad
+    is_passed: true
+    subjects:
+      - Linux
+      - AWS
+      - Ansible
+    marks:
+      Maths: 85
+      English: 90
+      Science: 88
+
+  - name: Narasimha kambar
+    age: 21
+    course: AWS
+    college: Avanthi engineering  College
+    city: Bangalore
+    is_passed: true
+    subjects:
+      - Python
+      - Docker
+      - Kubernetes
+    marks:
+      Maths: 80
+      English: 85
+      Science: 92

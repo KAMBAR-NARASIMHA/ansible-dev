@@ -1,0 +1,28 @@
+---
+- name: Functions in Ansible
+  hosts: localhost
+  connection: local
+
+  vars:
+    technologies: "DevOps, Linux, Shell, Ansible, Docker, Github"
+
+  tasks:
+    - name: Default variable
+      ansible.builtin.debug:
+        msg: "Hello, {{ name | default('Narasimha') }}"
+
+    - name: Convert string to list
+      ansible.builtin.debug:
+        msg: "{{ technologies.split(',') }}"
+
+    - name: Read YAML and take into variable
+      ansible.builtin.set_fact:
+        student_yaml: "{{ lookup('file', 'student.yaml') | from_yaml }}"
+
+    - name: Convert YAML variable into JSON
+      ansible.builtin.set_fact:
+        student_json: "{{ student_yaml | to_json }}"
+
+    - name: Display JSON output
+      ansible.builtin.debug:
+        var: student_json
