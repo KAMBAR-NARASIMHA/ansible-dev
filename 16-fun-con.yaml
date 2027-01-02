@@ -27,7 +27,8 @@
       ansible.builtin.debug:
         var: student_json
 
-    - name: Save JSON content into a file
-      ansible.builtin.copy:
-        content: "{{ student_json }}"
-        dest: "./student.json"
+- name: Save JSON content into a file in nice format
+  ansible.builtin.copy:
+    content: "{{ student_yaml | to_nice_json }}"
+    dest: "{{ playbook_dir }}/student.json"
+    mode: '0644'
