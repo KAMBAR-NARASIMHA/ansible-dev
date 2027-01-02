@@ -16,7 +16,7 @@
   connection: local
 
   vars:
-    number: 5
+    number: 11
 
   tasks:
     - name: Check whether the number is less than 10 or not
