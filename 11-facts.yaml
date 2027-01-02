@@ -1,16 +1,19 @@
-- name: check the facts
-  hosts: local
+
+---
+- name: Check the facts and install Nginx
+  hosts: localhost
   connection: local
+  become: true
+
   tasks:
-  - name: install nginx if redhat
-    ansible.builtin.debug:
-     name: nginx
-     state: latest 
-     when: ansible_family="RedHat"
+    - name: Install Nginx if RedHat
+      ansible.builtin.package:
+        name: nginx
+        state: latest
+      when: ansible_facts['os_family'] == "RedHat"
 
-
-  - name: install nginx if redhat
-    ansible.builtin.debug:
-     name: nginx
-     state: latest 
-     when: ansible_family="Debian"
+    - name: Install Nginx if Debian
+      ansible.builtin.package:
+        name: nginx
+        state: latest
+      when: ansible_facts['os_family'] == "Debian"
