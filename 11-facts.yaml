@@ -1,0 +1,16 @@
+- name: check the facts
+  hosts: local
+  connection: localhost
+  tasks:
+  - name: install nginx if redhat
+    ansible.builtin.debug:
+     name: nginx
+     state: latest 
+     when: ansible_family="Redhat"
+
+
+  - name: install nginx if redhat
+    ansible.builtin.debug:
+     name: nginx
+     state: latest 
+     when: ansible_family="Debian"
