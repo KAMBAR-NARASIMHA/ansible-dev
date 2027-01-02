@@ -1,0 +1,15 @@
+
+---
+- name: Install multiple packages using loops
+  hosts: localhost
+  connection: local
+  become: true
+
+  tasks:
+    - name: Install Nginx and MySQL
+      ansible.builtin.package:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - nginx
+        - mysql-server
