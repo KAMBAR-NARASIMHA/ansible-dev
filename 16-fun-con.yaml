@@ -21,8 +21,13 @@
 
     - name: Convert YAML variable into JSON
       ansible.builtin.set_fact:
-        student_json: "{{ student_yaml | to_json }}"
+        student_json: "{{ student_yaml | to_nice_json }}"
 
     - name: Display JSON output
       ansible.builtin.debug:
         var: student_json
+
+    - name: Save JSON content into a file
+      ansible.builtin.copy:
+        content: "{{ student_json }}"
+        dest: "./student.json"
