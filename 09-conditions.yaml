@@ -1,10 +1,25 @@
-- name: performing the conditions operation
-  hosts: local
+# - name: performing the conditions operation
+#   hosts: local
+#   connection: local
+#   vars:
+#    number: 5
+#   tasks: 
+# - name: check the number is less than 10 or not
+#   ansible.builtin.debug:
+#     msg: "Given number is {{ number }} is less than 10"
+#   when: number < 10
+
+
+---
+- name: Performing conditional operations
+  hosts: localhost
   connection: local
+
   vars:
-   number: 5
-  tasks: 
-- name: check the number is less than 10 or not
-  ansible.builtin.debug:
-    msg: "Given number is {{ number }} is less than 10"
-  when: number < 10
+    number: 5
+
+  tasks:
+    - name: Check whether the number is less than 10 or not
+      ansible.builtin.debug:
+        msg: "Given number {{ number }} is less than 10"
+      when: number < 10
