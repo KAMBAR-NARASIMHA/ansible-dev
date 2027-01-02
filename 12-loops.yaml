@@ -1,12 +1,15 @@
-- name: loops
-  hosts: local
+
+---
+- name: Loops
+  hosts: localhost
   connection: local
+
   tasks:
-   - name: print the names
-     ansible.builtin.debug:
-      msg:"Hello {{ item }}"
-     loop:
-     - Ramesh
-     - Suresh
-     - Narasimha
-     - Arjun
+    - name: Print the names
+      ansible.builtin.debug:
+        msg: "Hello {{ item }}"
+      loop:
+        - Ramesh
+        - Suresh
+        - Narasimha
+        - Arjun
