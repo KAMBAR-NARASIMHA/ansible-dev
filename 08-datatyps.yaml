@@ -1,21 +1,24 @@
-- name: data types
-  hosts: local
+
+---
+- name: Data Types
+  hosts: localhost
   connection: local
-  tasks:
+
   vars:
-   Course: "Devops with AWS"
-   Duration: 120
-   is_live: true
+    Course: "DevOps with AWS"
+    Duration: 120
+    is_live: true
 
-   tools:
-   - "Linux"
-   - "shell"
-   - "ansible"
-   concepts:
-     cloud: AWS
-     cm: ansible 
+    Tools:
+      - "Linux"
+      - "Shell"
+      - "Ansible"
+
+    Concepts:
+      cloud: AWS
+      cm: Ansible
 
   tasks:
-  - name: print the course information
-    ansible.builti.debug:
-     msg: "course is: {{ Course }}, duration is: {{ Duration }}, The tools are: {{ Tools }}, Concepts are: {{ Concepts }}"
+    - name: Print the course information
+      ansible.builtin.debug:
+        msg: "Course is: {{ Course }}, Duration is: {{ Duration }}, Is Live: {{ is_live }}, Tools are: {{ Tools }}, Concepts are: {{ Concepts }}"
