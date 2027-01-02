@@ -1,6 +1,6 @@
 - name: check the facts
   hosts: local
-  connection: localhost
+  connection: local
   tasks:
   - name: install nginx if redhat
     ansible.builtin.debug:
