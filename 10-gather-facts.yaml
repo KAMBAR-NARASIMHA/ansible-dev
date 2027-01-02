@@ -1,8 +1,8 @@
 
 ---
 - name: gather facts
-  hosts: frontend
-  
+  hosts: localhost
+  connection: local
 
   tasks:
     - name: facts
